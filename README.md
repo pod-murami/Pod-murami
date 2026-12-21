@@ -4,7 +4,7 @@ Karciana gra oblężnicza na telefon z Androidem.
 
 ## Pobierz
 
-**[Pobierz najnowszą wersję (PodMurami.apk)](https://github.com/pod-murami/Pod-murami/releases/latest/download/PodMurami.apk)**
+**[Pobierz najnowszą wersję (PodMurami.apk)](https://github.com/pod-murami/Pod-murami/raw/main/PodMurami.apk)**
 
 Ten link zawsze pobiera najnowszą wersję. Numer wersji widać w grze w Menu.
 
@@ -14,4 +14,4 @@ Ten link zawsze pobiera najnowszą wersję. Numer wersji widać w grze w Menu.
 2. Otwórz pobrany plik. Jeśli telefon zapyta, zezwól przeglądarce na instalowanie aplikacji z nieznanych źródeł.
 3. Przy aktualizacji zainstaluj nową wersję na starą; ustawienia zostaną.
 
-Wcześniejsze wersje: [lista wydań](https://github.com/pod-murami/Pod-murami/releases).
+Aktualna wersja jest zapisana w pliku [WERSJA.txt](WERSJA.txt).
