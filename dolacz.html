@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pod Murami — zaproszenie do stołu</title>
+<meta property="og:title" content="Pod Murami — zaproszenie do stołu">
+<meta property="og:description" content="Dotknij, żeby dołączyć do stołu. Jeśli nie masz gry, pobierzesz ją stąd.">
+<style>
+  :root{--gold:#d4a543;--ink:#efe3cc;--mut:#b3a183}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#3a2a1a,#16120e 70%);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif;display:flex;justify-content:center}
+  main{width:100%;max-width:440px;padding:28px 20px 40px;text-align:center}
+  h1{font-variant:small-caps;letter-spacing:1px;color:var(--gold);font-size:30px;margin:6px 0 2px}
+  .sub{color:var(--mut);margin:0 0 22px}
+  .panel{border:1px solid #5a4631;border-radius:16px;background:rgba(30,22,15,.85);padding:20px 18px;margin-bottom:16px}
+  .code{font-size:40px;letter-spacing:10px;color:var(--gold);border:1px dashed #8a6a35;border-radius:12px;padding:10px 0 10px 10px;margin:8px 0 4px;font-weight:bold}
+  .btn{display:block;width:100%;padding:15px 12px;border-radius:12px;font:bold 17px Georgia,serif;text-decoration:none;margin-top:12px;border:1px solid #8a6a35}
+  .red{background:linear-gradient(#c8503c,#93301f);color:#fff;border-color:#c0503a}
+  .gold{background:linear-gradient(#d4a543,#9b7326);color:#1c140a}
+  .sec{background:#3a2d20;color:var(--ink)}
+  .note{color:var(--mut);font-size:14px}
+  ol{text-align:left;padding-left:22px;margin:8px 0 0}
+  li{margin:6px 0}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pod Murami</h1>
+  <p class="sub">Gra oblężnicza</p>
+
+  <div id="invite" class="panel">
+    <p>Zaproszenie do stołu</p>
+    <div class="code" id="code">-----</div>
+    <a class="btn red" id="open" href="#">Otwórz w grze</a>
+    <p class="note">Gra otworzy się na zakładce „Dołącz” z wpisanym kodem.</p>
+  </div>
+
+  <div id="nogame" class="panel">
+    <p><b id="nogameTitle">Nie masz jeszcze gry?</b></p>
+    <a class="btn gold" id="dl" href="https://github.com/pod-murami/Pod-murami/raw/main/PodMurami.apk">Pobierz grę</a>
+    <ol class="note">
+      <li>Pobierz plik i otwórz go. Jeśli telefon zapyta, zezwól na instalowanie aplikacji z tego źródła.</li>
+      <li>Zainstaluj grę.</li>
+      <li>Wróć do wiadomości z zaproszeniem i dotknij linku jeszcze raz.</li>
+    </ol>
+  </div>
+
+  <p class="note" id="manual">Jeśli gra się nie otwiera: uruchom ją, wybierz „Dołącz” i wpisz kod stołu.</p>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var k = (q.get('k') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var android = /Android/i.test(navigator.userAgent);
+  var self = location.origin + location.pathname;
+  if (k.length !== 5) {
+    document.getElementById('invite').classList.add('hide');
+    document.getElementById('manual').classList.add('hide');
+    document.getElementById('nogameTitle').textContent = 'Pobierz grę Pod Murami';
+    return;
+  }
+  document.getElementById('code').textContent = k;
+  var fallback = self + '?k=' + k + '&pobierz=1';
+  var intent = 'intent://dolacz/' + k + '#Intent;scheme=podmurami;package=pl.podmurami.gra;S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+  var open = document.getElementById('open');
+  open.href = android ? intent : 'podmurami://dolacz/' + k;
+  if (q.get('pobierz')) {
+    document.getElementById('invite').classList.add('hide');
+    document.getElementById('nogameTitle').textContent = 'Nie masz jeszcze gry — pobieranie się zaczyna';
+    setTimeout(function(){ location.href = document.getElementById('dl').href; }, 900);
+    return;
+  }
+  if (android) setTimeout(function(){ location.href = intent; }, 300);
+})();
+</script>
+</body>
+</html>
